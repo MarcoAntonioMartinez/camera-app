@@ -70,7 +70,7 @@ let cnt = 0;
             // if (cnt > 0 & cnt != 6)
             // cnt = 0;
 
-              lbl.textContent="Slot " + cnt;
+              lbl.textContent="Slot " + (cnt+1);
             if (cnt < 5) {
                 // idkk maybe ill have to make it so i just use ruby or some other framework
                 // that has the for looping in html sort of thing to be able to do this thing
