@@ -11,13 +11,14 @@
 
 <body>
 
-    <div class="main">
+    <div class="main" id="main">
 
+        <label for="video" id="vid">text</label>
         <video id="video" autoplay></video>
 
         <!-- credit, make credit section somewhere i guess at footer -->
         <!-- <a href="https://www.flaticon.com/free-icons/left-arrow" title="left arrow icons">     Left arrow icons created by Arkinasi - Flaticon</a> -->
-        <div class="arrow-cap">
+        <div class="arrow-cap" id="arrow">
             <button  id="left" onclick="leftButton()">
              <!-- <img src="./images/left.png">  -->
              </button>
@@ -61,85 +62,8 @@
         </div>
     </div>
     </div>
-    <script>
-        const video = document.getElementById("video");
-        const canvas = document.getElementById("canvas");
-        // const photo = document.getElementById("photo");
-
-        photos = []
-        
-        photos.push(document.getElementById("photo"));
-        photos.push(document.getElementById("photo1"));
-        photos.push(document.getElementById("photo2"));
-        photos.push(document.getElementById("photo3"));
-        photos.push(document.getElementById("photo4"));
-        photos.push(document.getElementById("photo5"));
-        
-
-        navigator.mediaDevices
-            .getUserMedia({
-                video: {
-                    facingMode: 'environment'
-                }
-            })
-            .then(function (stream) {
-                video.srcObject = stream;
-            })
-            .catch(function (err) {
-                console.error("Error accessing the webcam: " + err);
-            });
-
-            const capture = () => {
-                canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-            const dataURL = canvas.toDataURL("image/png");
-            return dataURL;
-            };
-
-
-        const captureButton = () => {
-            // canvas.width = video.videoWidth;
-            // canvas.height = video.videoHeight;
-            // canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-            // const dataURL = canvas.toDataURL("image/png");
-            // capture()
-           // photo.src = capture();
-           console.log("this is what photos at right button position is " + photos[cnt]);
-           photos[cnt].src = capture();
-
-
-           
-
-            //add counter use it to change location (the 0,0 in getcontext) then go from there; possibly need the use of a framework for get and post
-        };
-let cnt = 0;
-         const rightButton = () => {
-            // if (cnt > 0 & cnt != 6)
-            // cnt = 0;
-            if (cnt < 6) {
-                // idkk maybe ill have to make it so i just use ruby or some other framework
-                // that has the for looping in html sort of thing to be able to do this thing
-                // with the multiple photos
-                                // photo'${cnt}'.src = capture();
-console.log("this happens " + cnt);
-                                cnt++;
-            } else {
-                cnt = 0;
-            }
-
-            // return cnt;
-        };
-
-        const leftButton = () => {
-            if (cnt > 0) {
-                cnt--;
-
-            } else {
-                cnt = 5;
-            }
-        }
-    </script>
+    <script type="text/javascript" src="js/photos.js">
+</script>
 
 
 </body>
