@@ -17,6 +17,8 @@ const lbl = document.getElementById("vid");
 // const currentElem = document.getElementsByTagName("video");
 // document.body.insertBefore(main, arrow);
 
+var button = document.querySelector( ".download" );
+button.addEventListener( "click", saveImageOnButtonClick );
 
 photos = []
 
@@ -97,64 +99,42 @@ const leftButton = () => {
 
 }
 
-/* Download an img */
-function download(img) {
-    var link = document.createElement("a");
-    link.href = img.src;
-    link.download = true;
-    link.style.display = "none";
-    var evt = new MouseEvent("click", {
-        "view": window,
-        "bubbles": true,
-        "cancelable": true
-    });
 
-    document.body.appendChild(link);
-    link.dispatchEvent(evt);
-    document.body.removeChild(link);
-    console.log("Downloading...");
-}
 
-/* Download all images in 'imgs'. 
- * Optionaly filter them by extension (e.g. "jpg") and/or 
- * download the 'limit' first only  */
-function downloadAll(imgs, ext, limit) {
-    /* If specified, filter images by extension */
-    if (ext) {
-        ext = "." + ext;
-        imgs = [].slice.call(imgs).filter(function (img) {
+function saveImageOnButtonClick( event ) {
+
+				var filename = ( "image-" + Date.now() + ".png" );
+
+				// Check to see if the "download" property is defined; while it is
+				// available in the modern browsers, it doesn't have historical support
+				// in Internet Explorer.
+				if ( typeof( button.download ) === "string" ) {
+
+                    //change canvas to all images
+                    var imgs = document.querySelectorAll("img");
+                    console.log(imgs);
+
+                    imgs = [].slice.call(imgs).filter(function (img) {
             var src = img.src;
-            return (src && (src.indexOf(ext, src.length - ext.length) !== -1));
+            button.href = src;
+            button.download = filename;
         });
-    }
 
-    /* Determine the number of images to download */
-    limit = (limit && (0 <= limit) && (limit <= imgs.length))
-        ? limit : imgs.length;
+					// button.href = canvas.toDataURL();
+                    // button.href = photos;
+					//button.download = filename;
 
-    /* (Try to) download the images */
-    for (var i = 0; i < limit; i++) {
-        var img = imgs[i];
-        console.log("IMG: " + img.src + " (", img, ")");
-        download(img);
-    }
+				// Try to fallback to IE-specific methods.
+				// --
+				// Credit: https://stackoverflow.com/questions/22665111/download-img-throught-hyperlink-a-in-ie11-using-javascript/22682521
+				} else if ( navigator.msSaveBlob ) {
 
-}
+					navigator.msSaveBlob( canvas.msToBlob(), filename );
 
-/* Callback for button's "click" event */
-function doit() {
-    var imgs = document.querySelectorAll("img");
-    downloadAll(imgs, "png", -1);
-}
+				} else {
 
-/* Create and add a "download" button on the top, left corner */
-function addDownloadBtn() {
-    var btn = document.createElement("button");
-    btn.innerText = "Download all images";
-    btn.addEventListener("click", doit);
-    btn.style.position = "fixed";
-    btn.style.top = btn.style.left = "0px";
-    document.body.appendChild(btn);
-}
-addDownloadBtn();
+					alert( "Downloading is not available for security reasons." );
 
+				}
+
+			}
