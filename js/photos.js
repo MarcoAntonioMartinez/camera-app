@@ -17,8 +17,8 @@ const lbl = document.getElementById("vid");
 // const currentElem = document.getElementsByTagName("video");
 // document.body.insertBefore(main, arrow);
 
-var button = document.querySelector( ".download" );
-button.addEventListener( "click", saveImageOnButtonClick );
+// var button = document.querySelector( ".download" );
+// button.addEventListener( "click", saveImageOnButtonClick );
 
 photos = []
 
@@ -101,40 +101,86 @@ const leftButton = () => {
 
 
 
-function saveImageOnButtonClick( event ) {
+// function saveImageOnButtonClick( event ) {
 
-				var filename = ( "image-" + Date.now() + ".png" );
+// 				var filename = ( "image-" + Date.now() + ".png" );
 
-				// Check to see if the "download" property is defined; while it is
-				// available in the modern browsers, it doesn't have historical support
-				// in Internet Explorer.
-				if ( typeof( button.download ) === "string" ) {
+// 				// Check to see if the "download" property is defined; while it is
+// 				// available in the modern browsers, it doesn't have historical support
+// 				// in Internet Explorer.
+// 				if ( typeof( button.download ) === "string" ) {
 
-                    //change canvas to all images
-                    var imgs = document.querySelectorAll("img");
+//                     //change canvas to all images
+//                     var imgs = document.querySelectorAll("img");
+//                     console.log(imgs);
+
+//                     imgs = [].slice.call(imgs).filter(function (img) {
+//             var src = img.src;
+//             button.href = src;
+//             button.download = filename;
+//         });
+
+// 					// button.href = canvas.toDataURL();
+//                     // button.href = photos;
+// 					//button.download = filename;
+
+// 				// Try to fallback to IE-specific methods.
+// 				// --
+// 				// Credit: https://stackoverflow.com/questions/22665111/download-img-throught-hyperlink-a-in-ie11-using-javascript/22682521
+// 				} else if ( navigator.msSaveBlob ) {
+
+// 					navigator.msSaveBlob( canvas.msToBlob(), filename );
+
+// 				} else {
+
+// 					alert( "Downloading is not available for security reasons." );
+
+// 				}
+
+// 			}
+
+
+
+function download_files(files) {
+  function download_next(i) {
+    if (i >= files.length) {
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = files[i].download;
+    a.target = '_parent';
+    // Use a.download if available, it prevents plugins from opening.
+    if ('download' in a) {
+      a.download = files[i].filename;
+    }
+    // Add a to the doc for click to work.
+    (document.body || document.documentElement).appendChild(a);
+    if (a.click) {
+      a.click(); // The click method is supported by most browsers.
+    } else {
+      $(a).click(); // Backup using jquery
+    }
+    // Delete the temporary link.
+    a.parentNode.removeChild(a);
+    // Download the next file with a small timeout. The timeout is necessary
+    // for IE, which will otherwise only download the first file.
+    setTimeout(function() {
+      download_next(i + 1);
+    }, 500);
+  }
+  // Initiate the first download.
+  download_next(0);
+}
+
+function do_dl() {
+    var imgs = document.querySelectorAll("img");
                     console.log(imgs);
 
                     imgs = [].slice.call(imgs).filter(function (img) {
             var src = img.src;
-            button.href = src;
-            button.download = filename;
-        });
-
-					// button.href = canvas.toDataURL();
-                    // button.href = photos;
-					//button.download = filename;
-
-				// Try to fallback to IE-specific methods.
-				// --
-				// Credit: https://stackoverflow.com/questions/22665111/download-img-throught-hyperlink-a-in-ie11-using-javascript/22682521
-				} else if ( navigator.msSaveBlob ) {
-
-					navigator.msSaveBlob( canvas.msToBlob(), filename );
-
-				} else {
-
-					alert( "Downloading is not available for security reasons." );
-
-				}
-
-			}
+download_files([
+        {download: src, filename: Date.now()}
+    ])
+                    });
+    
+}
