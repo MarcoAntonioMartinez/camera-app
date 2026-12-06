@@ -179,7 +179,8 @@ function do_dl() {
                     imgs = [].slice.call(imgs).filter(function (img) {
             var src = img.src;
 download_files([
-        {download: src, filename: Date.now()}
+    //change date.now to be the text for label of slot somehow
+        {download: src, filename: "Slot AB-13-" + cnt}
     ])
                     });
     
